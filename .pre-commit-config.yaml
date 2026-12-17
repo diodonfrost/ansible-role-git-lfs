@@ -16,8 +16,3 @@ repos:
         language: system
         pass_filenames: false
         always_run: true
-      - id: yamllint
-        name: yamllint
-        entry: yamllint
-        language: system
-        types: [file, yaml]

@@ -2,7 +2,7 @@
 - name: Windows | Get the latest version of Git LFS
   ansible.windows.win_uri:
     url: https://api.github.com/repos/git-lfs/git-lfs/releases/latest
-    return_content: yes
+    return_content: true
   register: git_lfs_version
 
 - name: Windows | Get git lfs latest version
@@ -17,7 +17,7 @@
 # Currently win_package is not idempotent with git-lfs.exe
 - name: Windows | Check Git LFS installation
   ansible.windows.win_command: git lfs env
-  ignore_errors: yes
+  ignore_errors: true
   changed_when: false
   failed_when: false
   register: git_config_install
@@ -32,7 +32,7 @@
 
 - name: Windows | Check Git LFS initialization
   ansible.windows.win_command: git config --global --list
-  ignore_errors: yes
+  ignore_errors: true
   changed_when: false
   failed_when: false
   register: git_global_config

@@ -2,7 +2,7 @@
 - name: Darwin | Install Git LFS
   community.general.homebrew:
     name: "{{ git_lfs_package }}"
-    update_homebrew: yes
+    update_homebrew: true
     state: present
 
 - name: Darwin | Check Git LFS initialization
