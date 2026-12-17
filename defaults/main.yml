@@ -1,2 +1,4 @@
 ---
 # defaults file for ansible-role-git-lfs
+
+git_lfs_package: "{{ {'FreeBSD': 'devel/git-lfs', 'Gentoo': 'dev-vcs/git-lfs'}.get(ansible_facts['os_family'], 'git-lfs') }}"

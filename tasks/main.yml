@@ -1,13 +1,6 @@
 ---
 # tasks file for ansible-role-git-lfs
 
-- name: Include OS specific variables.
-  ansible.builtin.include_vars: "{{ lookup('ansible.builtin.first_found', var_files) }}"
-  vars:
-    var_files:
-      - "vars/{{ ansible_facts['os_family'] }}.yml"
-      - "vars/main.yml"
-
 - name: Install Git LFS
   ansible.builtin.include_tasks: "{{ lookup('ansible.builtin.first_found', setup_files) }}"
   vars:

@@ -14,7 +14,7 @@ Install with `ansible-galaxy install diodonfrost.git_lfs`.
 Role Variables
 --------------
 
-The role picks the Git LFS package name per OS family from `vars/`. It exposes
+The role picks the Git LFS package name per OS family in `defaults/`. It exposes
 a single variable, which can be overridden to target a different package or
 slot:
 
