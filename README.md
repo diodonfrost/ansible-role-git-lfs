@@ -2,7 +2,7 @@ ansible-role-git-lfs
 ====================
 
 [![molecule](https://github.com/diodonfrost/ansible-role-git-lfs/workflows/molecule/badge.svg)](https://github.com/diodonfrost/ansible-role-git-lfs/actions)
-[![Ansible Galaxy](https://img.shields.io/badge/galaxy-diodonfrost.git_lfs-660198.svg)](https://galaxy.ansible.com/diodonfrost/git-lfs)
+[![Ansible Galaxy](https://img.shields.io/badge/galaxy-diodonfrost.git_lfs-660198.svg)](https://galaxy.ansible.com/diodonfrost/git_lfs)
 
 Ansible role to install and initialize [Git LFS](https://git-lfs.com/) on a
 wide range of operating systems. Packages come from the target OS package
@@ -92,7 +92,7 @@ image=ansible-debian:12 molecule test
 
 # Other examples from the CI matrix
 image=ansible-rockylinux:9 molecule test
-image=ansible-fedora:43 molecule test
+image=ansible-fedora:45 molecule test
 image=ansible-alpine:latest molecule test
 
 # Iterate without tearing down
