@@ -12,7 +12,7 @@
 - name: Windows | Download Git LFS
   ansible.windows.win_get_url:
     url: "https://github.com/git-lfs/git-lfs/releases/download/{{ git_lfs_latest_version }}/git-lfs-windows-{{ git_lfs_latest_version }}.exe"
-    dest: '{{ ansible_env.TEMP }}\git-lfs-installer.exe'
+    dest: "{{ ansible_facts['env']['TEMP'] }}\\git-lfs-installer.exe"
 
 # Currently win_package is not idempotent with git-lfs.exe
 - name: Windows | Check Git LFS installation
@@ -24,7 +24,7 @@
 
 - name: Windows | Install Git LFS
   ansible.windows.win_package:
-    path: '{{ ansible_env.TEMP }}\git-lfs-installer.exe'
+    path: "{{ ansible_facts['env']['TEMP'] }}\\git-lfs-installer.exe"
     product_id: git-lfs
     arguments: '/verysilent /suppressmsgboxes /norestart'
     state: present
