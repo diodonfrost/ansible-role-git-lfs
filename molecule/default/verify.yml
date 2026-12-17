@@ -12,9 +12,15 @@
       register: git_lfs_result
       changed_when: false
 
+    - name: Linux | Git lfs should be initialized
+      ansible.builtin.command: git config --get filter.lfs.required
+      register: git_lfs_config_result
+      changed_when: false
+
     - name: Linux | Verify commands outputs
       ansible.builtin.assert:
         that:
           - git_result.rc == 0
           - git_lfs_result.rc == 0
+          - git_lfs_config_result.stdout == "true"
         success_msg: "All tests passed"
